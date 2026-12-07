@@ -10,6 +10,7 @@ import { publicKeyPem } from './activitypub-actor';
 import { auth0PassportStrategy } from './authentication/auth0-passport-strategy';
 import { testingPassportStrategy } from './authentication/testing-passport-strategy';
 import { logRequestAndResponse } from './log-request-and-response';
+import { preventFraming } from './prevent-framing';
 import { respondWithNotFoundIfNoRoutesMatched } from './route-not-found';
 import { EnvironmentVariables } from '../environment-variables';
 import { CollectedPorts } from '../infrastructure';
@@ -24,6 +25,7 @@ export const createApplicationServer = (
 
   app.use(rTracer.koaMiddleware());
   app.use(logRequestAndResponse(logger));
+  app.use(preventFraming);
 
   const requiredEnvironmentVariables = [
     'APP_ORIGIN',
