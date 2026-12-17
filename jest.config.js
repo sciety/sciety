@@ -11,18 +11,8 @@ module.exports = {
   testEnvironment: 'node',
   testRunner: 'jest-circus/runner',
   transform: {
-    '^.+\\.ts$': [
-      'esbuild-jest',
-      {
-        sourcemap: true,
-      },
-    ],
-    '/node_modules/\\.pnpm/(htmlparser2|domhandler|domutils|domelementtype|dom-serializer|entities)@[^/]+/.+\\.js$': [
-      'esbuild-jest',
-      {
-        sourcemap: true,
-      },
-    ],
+    '^.+\\.ts$': '@swc/jest',
+    '/node_modules/\\.pnpm/(htmlparser2|domhandler|domutils|domelementtype|dom-serializer|entities)@[^/]+/.+\\.js$': '@swc/jest',
   },
   transformIgnorePatterns: ['\\.pnp\\.[^\\\/]+$'],
   verbose: true,
