@@ -10,6 +10,7 @@ export const constructContentSecurityPolicy = (auth0Domain: string): string => [
 export const securityHeaders = (auth0Domain: string): Middleware => {
   const contentSecurityPolicy = constructContentSecurityPolicy(auth0Domain);
   return async (ctx, next) => {
+    ctx.set('X-Content-Type-Options', 'nosniff');
     ctx.set('Content-Security-Policy', contentSecurityPolicy);
     ctx.set('X-Frame-Options', 'DENY');
     await next();
