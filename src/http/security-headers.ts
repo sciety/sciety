@@ -6,6 +6,7 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
   "base-uri 'none'",
   `form-action 'self'${auth0Origin}`,
+  "object-src 'none'",
 ].join('; ');
 
 export const securityHeaders: Middleware = async (ctx, next) => {
