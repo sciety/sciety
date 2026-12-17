@@ -6,7 +6,7 @@ This playbook is for a researcher or small team who want an online space for the
 
 > **How far to trust it.** The steps are built from Bonfire's own documentation, version **v1.1.3-community-alpha.10**, read on 17 December 2026. They have not yet been tried with a live community. Bonfire is still changing, so check the version of your instance against the one above. Steps marked **[VERIFY]** are ones the documentation does not spell out. Check them on your instance and tell us what you find.
 
-Licence: CC BY 4.0 **[to confirm]**. Bonfire's documentation and screenshots belong to the Bonfire project, and credit is given where we use them.
+Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This covers our own text. Bonfire's documentation and screenshots belong to the Bonfire project, and credit is given where we use them.
 
 ## Contents
 
