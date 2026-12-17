@@ -247,7 +247,7 @@ These come from Bonfire's own documentation. Read them before you rely on a sett
 
 ## 12. Optional: finer control with circles and boundaries
 
-You do not need this section to run a group. Use it if you want Bonfire itself to enforce the difference between Hosts and Caretakers, or if you want custom permissions for particular people.
+You do not need this section to run a group. Use it if you want to try to build the difference between Hosts and Caretakers into Bonfire's settings, or if you want custom permissions for particular people. Bonfire's documentation does not say what each role can and cannot do, so test the result before you rely on it.
 
 A **circle** is a named list of people. A **boundary** says what each circle may do with a post: read, reply, like, boost or quote. Circles are private by default.
 
@@ -300,7 +300,7 @@ Bonfire's roles run from **Read**, **Interact**, **Participate** and **Contribut
 | Members | Contribute |
 | Restricted | Cannot Participate (or Cannot Read, for serious cases only) |
 
-Bonfire's documentation lists the roles but does not give the exact steps for assigning a role to a circle. **[VERIFY on your instance and record the steps here.]** Bonfire also has a way to look up one person and preview their computed permissions, which is the best way to check that a role does what you intended. The documentation does not name the menu item. **[VERIFY]**
+Bonfire's documentation lists the roles but does not give the exact steps for assigning a role to a circle. **[VERIFY on your instance and record the steps here.]** It also does not say what the Moderator role cannot do, so we cannot promise that giving your Hosts the Moderator role stops them deleting posts. Check this on your instance first. Bonfire also has a way to look up one person and preview their computed permissions, which is the best way to check that a role does what you intended. The documentation does not name the menu item. **[VERIFY]**
 
 Do not rely on boundaries to hide anything public. They cannot.
 
