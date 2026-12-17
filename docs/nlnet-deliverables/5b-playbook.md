@@ -56,7 +56,7 @@ Choose an instance whose rules suit your community. Some instances are invite-on
 
 ### Option B: run your own instance
 
-There are several ways to host Bonfire. The one we recommend is a Co-op Cloud **[add link]**. Our own deployment write-ups cover two others:
+There are several ways to host Bonfire. The one we recommend is [Co-op Cloud](https://docs.coopcloud.tech/operators/tutorial/), which has a [Bonfire recipe](https://git.coopcloud.tech/coop-cloud/bonfire). Start with the Co-op Cloud new operators tutorial, which uses a different app as its example, then follow the recipe's instructions for Bonfire. The recipe is marked alpha, and its latest release (checked 17 December 2026) names Bonfire 1.1.2, so compare that with the version at the top of this playbook. Our own deployment write-ups cover two others:
 
 - On your own server with NixOS: [1b](https://github.com/sciety/sciety/blob/main/docs/nlnet-deliverables/1b.md) and [1c](https://github.com/sciety/sciety/blob/main/docs/nlnet-deliverables/1c.md).
 - On Kubernetes: [2b](https://github.com/sciety/sciety/blob/main/docs/nlnet-deliverables/2b.md) and [2d](https://github.com/sciety/sciety/blob/main/docs/nlnet-deliverables/2d.md).
