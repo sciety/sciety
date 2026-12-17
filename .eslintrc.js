@@ -136,6 +136,7 @@ module.exports = {
         'jest/no-hooks': 'off',
         'jest/prefer-expect-assertions': 'off',
         'jest/prefer-to-be': 'error',
+        'jest/prefer-ending-with-an-expect': ['error', { assertFunctionNames: ['expect', 'expect*'] }],
         'jest/prefer-expect-resolves': 'off',
         'jest/prefer-importing-jest-globals': 'off',
         'jest/unbound-method': 'off',
