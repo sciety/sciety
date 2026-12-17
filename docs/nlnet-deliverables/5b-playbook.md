@@ -184,7 +184,7 @@ Your group can use six roles, from least to most access. The roles describe resp
 | **Caretaker** | 1 or 2 organisers | Also a group **moderator**, with the group's final say by agreement |
 | **Restricted** | Accounts that caused problems | Silenced, ghosted, blocked or removed from the group (see step 9) |
 
-> **Bonfire does not separate Hosts from Caretakers inside a group.** In Groups there is one moderator level. Every moderator has full rights in the group, including adding and removing other moderators, and Bonfire's documentation lists Delete among the moderator actions on a post. So the difference between a Host and a Caretaker is a **rule you agree**, not something Bonfire enforces. We suggest: Hosts review and hide, and only Caretakers delete or remove members. If you need Bonfire itself to enforce the difference, see step 12.
+> **Bonfire does not separate Hosts from Caretakers inside a group.** In Groups there is one moderator level. Every moderator has full rights in the group, including adding and removing other moderators, and Bonfire's documentation lists Delete among the moderator actions on a post. So the difference between a Host and a Caretaker is a **rule you agree**, not something Bonfire enforces. We suggest: Hosts review and hide, and only Caretakers delete or remove members. Step 12 describes an optional way to try to build the difference into Bonfire's settings, but we have not confirmed that it works.
 
 ## 9. Day to day: handling reports
 
