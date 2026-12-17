@@ -1,16 +1,17 @@
 import { Middleware } from 'koa';
 
-const auth0Origin = process.env.AUTH0_DOMAIN ? ` https://${process.env.AUTH0_DOMAIN}` : '';
-
-const contentSecurityPolicy = [
+export const constructContentSecurityPolicy = (auth0Domain: string): string => [
   "frame-ancestors 'none'",
   "base-uri 'none'",
-  `form-action 'self'${auth0Origin}`,
+  auth0Domain ? `form-action 'self' https://${auth0Domain}` : "form-action 'self'",
   "object-src 'none'",
 ].join('; ');
 
-export const securityHeaders: Middleware = async (ctx, next) => {
-  ctx.set('Content-Security-Policy', contentSecurityPolicy);
-  ctx.set('X-Frame-Options', 'DENY');
-  await next();
+export const securityHeaders = (auth0Domain: string): Middleware => {
+  const contentSecurityPolicy = constructContentSecurityPolicy(auth0Domain);
+  return async (ctx, next) => {
+    ctx.set('Content-Security-Policy', contentSecurityPolicy);
+    ctx.set('X-Frame-Options', 'DENY');
+    await next();
+  };
 };

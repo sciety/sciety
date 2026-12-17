@@ -25,7 +25,7 @@ export const createApplicationServer = (
 
   app.use(rTracer.koaMiddleware());
   app.use(logRequestAndResponse(logger));
-  app.use(securityHeaders);
+  app.use(securityHeaders(process.env.AUTH0_DOMAIN ?? ''));
 
   const requiredEnvironmentVariables = [
     'APP_ORIGIN',
