@@ -31,14 +31,6 @@ const renderRelatedArticlesLink = (url: ViewModel['relatedArticlesLink']) => pip
   ),
 );
 
-const renderSubscribeLink = (subscribeHref: ViewModel['subscribeHref']) => pipe(
-  subscribeHref,
-  O.match(
-    () => '',
-    (href) => `<a class="list-page-actions__subscribe" href="${href}">Subscribe</a>`,
-  ),
-);
-
 const renderListImage = (imageSrc: ViewModel['imageSrc']) => pipe(
   imageSrc,
   O.match(
@@ -59,7 +51,6 @@ const renderFrontMatter = (viewModel: ViewModel) => `
     <section class="list-page-actions">
       ${renderEditDetailsLink(viewModel.editCapability, viewModel.editListDetailsHref)}
       ${renderRelatedArticlesLink(viewModel.relatedArticlesLink)}
-      ${renderSubscribeLink(viewModel.subscribeHref)}
     </section>
   </div>
 `;

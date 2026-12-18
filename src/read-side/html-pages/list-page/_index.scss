@@ -103,10 +103,6 @@ $_image-max-width: 200px;
   @include button.secondary-link();
 }
 
-.list-page-actions__subscribe {
-  @include button.primary-link();
-}
-
 .articles-page-count {
   margin-block-end: functions.px-to-rem(16px);
   @include typography.details();

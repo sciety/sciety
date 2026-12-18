@@ -41,7 +41,6 @@ import { page as searchPage } from '../read-side/html-pages/search-page';
 import { searchResultsPage, paramsCodec as searchResultsPageParams } from '../read-side/html-pages/search-results-page';
 import { fullWidthPageLayout } from '../read-side/html-pages/shared-components/full-width-page-layout';
 import { referencePage, sharedComponentsPage, indexPage } from '../read-side/html-pages/style-guide-page';
-import { subscribeToListPage } from '../read-side/html-pages/subscribe-to-list-page';
 import { userPage as userFollowingPage, userPageParams as userFollowingPageParams } from '../read-side/html-pages/user-page/user-following-page';
 import { userPage as userListsPage, userPageParams as userListsPageParams } from '../read-side/html-pages/user-page/user-lists-page';
 import { docmapIndex, docmap } from '../read-side/non-html-views/docmaps';
@@ -187,10 +186,6 @@ export const createRouter = (dependencies: Dependencies, config: Config): Router
     {
       endpoint: '/about',
       handler: pageHandler(dependencies, () => aboutPage({})),
-    },
-    {
-      endpoint: '/lists/:listId/subscribe',
-      handler: pageHandler(dependencies, subscribeToListPage(dependencies)),
     },
     {
       endpoint: paperActivityPagePathSpecification,

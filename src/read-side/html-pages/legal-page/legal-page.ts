@@ -68,11 +68,6 @@ export const legalPage: HtmlPage = toHtmlPage({
       Hotjar uses cookies and other technologies to collect data on our users’ behaviour and their devices. This includes a device's IP address (processed during your session and stored in a de-identified form), device screen size, device type (unique device identifiers), browser information, geographic location (country only), and the preferred language used to display our website. Hotjar stores this information on our behalf in a pseudonymized user profile. If you disable analytics cookies on Sciety, you won’t be tracked Hotjar. To disable analytics cookies, change your consent below. Hotjar is contractually forbidden to sell any of the data collected on our behalf. Hotjar carry out all processing operations in strict compliance with the EU General Data Protection Regulation (“GDPR”) (specifically but not limited to Article 6(1)(b) to (f) and Article 28) as well as the Laws of Malta, where Hotjar is incorporated, and other applicable global privacy and data protection laws such as the California Consumer Privacy Act (“CCPA”).
       </p>
 
-      <h4>Jotform</h4>
-      <p>
-      Jotform is used by Sciety to collect email address data for the purposes of providing transactional notifications related to curation activity and pass this to Mailchimp to send list subscription emails. Jotform treats unique form questions and responses as information that is private, unless a party other than Jotform has made that information public. Jotform does not sell form data from Sciety, nor do they make it available to third parties without the Sciety’s permission. Data is only retained in Jotform for the time needed to process it, and is deleted after 24 hours.
-      </p>
-
       <h4>Mailchimp</h4>
       <p>
       Mailchimp is used by Sciety to send transactional (for example list subscription notifications) and marketing emails (for example newsletters), which you can unsubscribe from by clicking the link at the bottom of the email. Sciety shares your contact information with mailchimp, our email marketing provider, so they can send these emails on our behalf. Mailchimp does not sell user data, but may share it with a sub-processor for storage and other processing necessary to provide, maintain and improve the service provided to Sciety.
@@ -110,6 +105,10 @@ export const legalPage: HtmlPage = toHtmlPage({
 
       <p>
         5th September 2023: Clarified information on Auth0 and Hotjar. Added Mailchimp and Jotform.
+      </p>
+
+      <p>
+        18th December 2026: removed Jotform information as we are no longer using this service.
       </p>
 
       <div id="cookieDeclaration">
