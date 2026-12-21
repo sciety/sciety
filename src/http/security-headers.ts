@@ -1,5 +1,5 @@
 import { Middleware } from 'koa';
-import { generateCspNonceToken, setCspNonce } from './csp-nonce';
+import { generateCspNonceToken } from './csp-nonce';
 
 export const constructContentSecurityPolicy = (auth0Domain: string): string => [
   "frame-ancestors 'none'",
@@ -14,7 +14,7 @@ export const securityHeaders = (auth0Domain: string): Middleware => {
     ctx.set('X-Content-Type-Options', 'nosniff');
     ctx.set('Content-Security-Policy', contentSecurityPolicy);
     ctx.set('X-Frame-Options', 'DENY');
-    setCspNonce(ctx, generateCspNonceToken());
+    ctx.state.cspNonce = generateCspNonceToken();
     await next();
   };
 };
