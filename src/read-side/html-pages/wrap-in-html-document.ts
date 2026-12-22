@@ -1,3 +1,4 @@
+import { htmlEscape } from 'escape-goat';
 import * as O from 'fp-ts/Option';
 import { pipe } from 'fp-ts/function';
 import { CompleteHtmlDocument, toCompleteHtmlDocument } from './complete-html-document';
@@ -19,7 +20,7 @@ export const wrapInHtmlDocument = (user: O.Option<UserDetails>, dynamicHeadViewM
     ${googleTagManagerNoScript()}
     ${contentWrappedInLayout}
 
-    <script src="/static/behaviour.js"></script>
+    <script src="/static/behaviour.js" nonce="${htmlEscape(dynamicHeadViewModel.pageRenderingContext.cspNonce)}"></script>
 
   </body>
   </html>
