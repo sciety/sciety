@@ -16,7 +16,12 @@ describe('google-tag-manager', () => {
     }
   });
 
-  it('adds the CSP nonce to the inline script that sets up the data layer', () => {
-    expect(googleTagManager(O.none, 'abc123')).toMatch(/<script[^>]* nonce="abc123"[^>]*>\s*window\.dataLayer/);
+  it('adds the CSP nonce to every inline script', () => {
+    const inlineScriptTags = googleTagManager(O.none, 'abc123').match(/<script(?![^>]* src=)[^>]*>/g);
+
+    expect(inlineScriptTags).toStrictEqual([
+      expect.stringContaining(' nonce="abc123"'),
+      expect.stringContaining(' nonce="abc123"'),
+    ]);
   });
 });
