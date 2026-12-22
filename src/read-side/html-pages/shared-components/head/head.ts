@@ -48,7 +48,7 @@ export const head = (
   <meta name="theme-color" content="#ffffff">
 
   ${googleTagManager(userId, dynamicHeadViewModel.pageRenderingContext.cspNonce)}
-  ${fathom()}
+  ${fathom(dynamicHeadViewModel.pageRenderingContext.cspNonce)}
 `,
   renderHeadTag(dynamicHeadViewModel.pageRenderingContext),
   toHtmlFragment,
