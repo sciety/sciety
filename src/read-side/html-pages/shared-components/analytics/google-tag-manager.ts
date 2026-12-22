@@ -4,16 +4,16 @@ import { constant, pipe } from 'fp-ts/function';
 import { HtmlFragment, toHtmlFragment } from '../../../../types/html-fragment';
 import { UserId } from '../../../../types/user-id';
 
-const renderCookieBotScript = `
-  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="56f22051-f915-4cf1-9552-7d8f64d81152" data-blockingmode="auto"></script>
+const renderCookieBotScript = (cspNonce: string) => `
+  <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="56f22051-f915-4cf1-9552-7d8f64d81152" data-blockingmode="auto" nonce="${htmlEscape(cspNonce)}"></script>
 `;
 
-const cookieBot = (): HtmlFragment => pipe(
+const cookieBot = (cspNonce: string): HtmlFragment => pipe(
   process.env.DISABLE_COOKIEBOT,
   O.fromNullable,
   O.filter((disableCookieBot) => disableCookieBot === 'true'),
   O.match(
-    constant(renderCookieBotScript),
+    constant(renderCookieBotScript(cspNonce)),
     constant(''),
   ),
   toHtmlFragment,
@@ -46,7 +46,7 @@ const renderTagManagerScript = (userId: O.Option<UserId>, cspNonce: string) => (
     gtag("set", "ads_data_redaction", true);
   </script>
 
-  ${cookieBot()}
+  ${cookieBot(cspNonce)}
 
   <script data-cookieconsent="ignore" nonce="${htmlEscape(cspNonce)}">
     (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

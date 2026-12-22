@@ -3,9 +3,11 @@ import { googleTagManager } from '../../../../../src/read-side/html-pages/shared
 
 describe('google-tag-manager', () => {
   const originalTagManagerId = process.env.GOOGLE_TAG_MANAGER_ID;
+  const originalDisableCookiebot = process.env.DISABLE_COOKIEBOT;
 
   beforeEach(() => {
     process.env.GOOGLE_TAG_MANAGER_ID = 'GTM-TEST';
+    delete process.env.DISABLE_COOKIEBOT;
   });
 
   afterEach(() => {
@@ -14,13 +16,19 @@ describe('google-tag-manager', () => {
     } else {
       process.env.GOOGLE_TAG_MANAGER_ID = originalTagManagerId;
     }
+    if (originalDisableCookiebot === undefined) {
+      delete process.env.DISABLE_COOKIEBOT;
+    } else {
+      process.env.DISABLE_COOKIEBOT = originalDisableCookiebot;
+    }
   });
 
-  it('adds the CSP nonce to every inline script', () => {
-    const inlineScriptTags = googleTagManager(O.none, 'abc123').match(/<script(?![^>]* src=)[^>]*>/g);
+  it('adds the CSP nonce to every script, including Cookiebot', () => {
+    const scriptTags = googleTagManager(O.none, 'abc123').match(/<script[^>]*>/g);
 
-    expect(inlineScriptTags).toStrictEqual([
+    expect(scriptTags).toStrictEqual([
       expect.stringContaining(' nonce="abc123"'),
+      expect.stringMatching(/id="Cookiebot".* nonce="abc123"/),
       expect.stringContaining(' nonce="abc123"'),
     ]);
   });
