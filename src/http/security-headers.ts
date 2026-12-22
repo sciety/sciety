@@ -15,6 +15,7 @@ export const securityHeaders = (auth0Domain: string): Middleware => {
     ctx.set('Content-Security-Policy', contentSecurityPolicy);
     ctx.set('X-Frame-Options', 'DENY');
     ctx.set('Strict-Transport-Security', 'max-age=86400');
+    ctx.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     ctx.state.cspNonce = generateCspNonceToken();
     await next();
   };
