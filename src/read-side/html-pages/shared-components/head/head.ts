@@ -1,20 +1,20 @@
 import { htmlEscape } from 'escape-goat';
 import * as O from 'fp-ts/Option';
 import { pipe } from 'fp-ts/function';
-import { ClientClassification } from './client-classification';
 import { DynamicHeadViewModel } from './dynamic-head-view-model';
+import { PageRenderingContext } from './page-rendering-context';
 import { HtmlFragment, toHtmlFragment } from '../../../../types/html-fragment';
 import { UserId } from '../../../../types/user-id';
 import { fathom, googleTagManager } from '../analytics';
 
-const renderWithClientClassification = (headTagContents: string, clientClassification: ClientClassification) => `
-  <head data-user-agent="${htmlEscape(clientClassification.userAgent ?? '')}">
+const renderWithPageRenderingContext = (headTagContents: string, pageRenderingContext: PageRenderingContext) => `
+  <head data-user-agent="${htmlEscape(pageRenderingContext.userAgent ?? '')}">
     ${headTagContents}
   </head>
 `;
 
-const renderHeadTag = (clientClassification: DynamicHeadViewModel['clientClassification']) => (headTagContents: string) => (
-  renderWithClientClassification(headTagContents, clientClassification)
+const renderHeadTag = (pageRenderingContext: DynamicHeadViewModel['pageRenderingContext']) => (headTagContents: string) => (
+  renderWithPageRenderingContext(headTagContents, pageRenderingContext)
 );
 
 export const head = (
@@ -50,6 +50,6 @@ export const head = (
   ${googleTagManager(userId)}
   ${fathom()}
 `,
-  renderHeadTag(dynamicHeadViewModel.clientClassification),
+  renderHeadTag(dynamicHeadViewModel.pageRenderingContext),
   toHtmlFragment,
 );

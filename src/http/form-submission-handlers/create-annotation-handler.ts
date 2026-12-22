@@ -25,7 +25,7 @@ import { DependenciesForCommands } from '../../write-side';
 import { AnnotateArticleInListCommand, annotateArticleInListCommandCodec } from '../../write-side/commands';
 import { executeResourceAction } from '../../write-side/resources/execute-resource-action';
 import * as listResource from '../../write-side/resources/list';
-import { detectClientClassification } from '../detect-client-classification';
+import { constructPageRenderingContext } from '../construct-page-rendering-context';
 import { sendDefaultErrorHtmlResponse } from '../send-default-error-html-response';
 import { sendHtmlResponse } from '../send-html-response';
 
@@ -54,7 +54,7 @@ const redisplayFormPage = (
       message: toHtmlFragment(`Something went wrong when you submitted your annotation. ${errorPageBodyViewModel.message}`),
     }),
   ),
-  T.map(constructHtmlResponse(user, standardPageLayout, detectClientClassification(context))),
+  T.map(constructHtmlResponse(user, standardPageLayout, constructPageRenderingContext(context))),
 );
 
 type CreateAnnotationHandler = (dependencies: Dependencies) => Middleware;

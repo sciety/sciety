@@ -4,7 +4,7 @@ import * as O from 'fp-ts/Option';
 import { pipe } from 'fp-ts/function';
 import { ParameterizedContext } from 'koa';
 import { getAuthenticatedUserIdFromContext } from './authentication-and-logging-in-of-sciety-users';
-import { detectClientClassification } from './detect-client-classification';
+import { constructPageRenderingContext } from './construct-page-rendering-context';
 import { sendHtmlResponse } from './send-html-response';
 import { sendRedirect } from './send-redirect';
 import { Queries } from '../read-models';
@@ -37,7 +37,7 @@ const constructAndSendHtmlResponse = (
   constructHtmlResponse(
     getLoggedInScietyUser(dependencies, context),
     pageLayout,
-    detectClientClassification(context),
+    constructPageRenderingContext(context),
   ),
   sendHtmlResponse(context),
 );

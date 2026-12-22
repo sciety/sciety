@@ -10,7 +10,7 @@ import {
   getAuthenticatedUserIdFromContext,
 } from '../authentication-and-logging-in-of-sciety-users';
 import { redirectToAuthenticationDestination } from '../authentication-destination';
-import { detectClientClassification } from '../detect-client-classification';
+import { constructPageRenderingContext } from '../construct-page-rendering-context';
 import { GetLoggedInScietyUserDependencies } from '../page-handler';
 import { sendHtmlResponse } from '../send-html-response';
 
@@ -38,7 +38,7 @@ export const createUserAccount = (dependencies: Dependencies): Middleware => asy
       constructHtmlResponse(
         getLoggedInScietyUser(dependencies, context),
         createUserAccountFormPageLayout,
-        detectClientClassification(context),
+        constructPageRenderingContext(context),
       ),
     );
     sendHtmlResponse(context)(htmlResponse);

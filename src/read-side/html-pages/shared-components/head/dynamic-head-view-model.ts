@@ -1,6 +1,6 @@
-import { ClientClassification } from './client-classification';
+import { PageRenderingContext } from './page-rendering-context';
 import { HtmlPageHead } from '../../html-page';
 
 export type DynamicHeadViewModel = HtmlPageHead & {
-  clientClassification: ClientClassification,
+  pageRenderingContext: PageRenderingContext,
 };

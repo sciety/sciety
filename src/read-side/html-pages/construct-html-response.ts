@@ -6,7 +6,7 @@ import { ErrorPageViewModel } from './construct-error-page-view-model';
 import { HtmlPage, toHtmlPage } from './html-page';
 import { PageLayout } from './page-layout';
 import { renderOopsMessage } from './render-oops-message';
-import { ClientClassification } from './shared-components/head';
+import { PageRenderingContext } from './shared-components/head';
 import { standardPageLayout } from './shared-components/standard-page-layout';
 import { wrapInHtmlDocument } from './wrap-in-html-document';
 import * as DE from '../../types/data-error';
@@ -14,7 +14,7 @@ import { UserDetails } from '../../types/user-details';
 
 const toErrorResponse = (
   user: O.Option<UserDetails>,
-  clientClassification: ClientClassification,
+  pageRenderingContext: PageRenderingContext,
 ) => (
   error: ErrorPageViewModel,
 ): HtmlResponse => pipe(
@@ -24,7 +24,7 @@ const toErrorResponse = (
     content,
   }),
   standardPageLayout(user),
-  wrapInHtmlDocument(user, { title: 'Error', clientClassification }),
+  wrapInHtmlDocument(user, { title: 'Error', pageRenderingContext }),
   (document) => ({
     document,
     error: O.some(error.type),
@@ -34,12 +34,12 @@ const toErrorResponse = (
 const pageToSuccessResponse = (
   user: O.Option<UserDetails>,
   pageLayout: PageLayout,
-  clientClassification: ClientClassification,
+  pageRenderingContext: PageRenderingContext,
 ) => (page: HtmlPage): HtmlResponse => ({
   document: pipe(
     page,
     pageLayout(user),
-    wrapInHtmlDocument(user, { ...page, clientClassification }),
+    wrapInHtmlDocument(user, { ...page, pageRenderingContext }),
   ),
   error: O.none,
 });
@@ -52,18 +52,18 @@ export type HtmlResponse = {
 type ConstructHtmlResponse = (
   userDetails: O.Option<UserDetails>,
   pageLayout: PageLayout,
-  clientClassification: ClientClassification)
+  pageRenderingContext: PageRenderingContext)
 => (renderedPage: E.Either<ErrorPageViewModel, HtmlPage>)
 => HtmlResponse;
 
 export const constructHtmlResponse: ConstructHtmlResponse = (
   userDetails,
   pageLayout,
-  clientClassification,
+  pageRenderingContext,
 ) => (renderedPage) => pipe(
   renderedPage,
   E.fold(
-    toErrorResponse(userDetails, clientClassification),
-    pageToSuccessResponse(userDetails, pageLayout, clientClassification),
+    toErrorResponse(userDetails, pageRenderingContext),
+    pageToSuccessResponse(userDetails, pageLayout, pageRenderingContext),
   ),
 );
