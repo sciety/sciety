@@ -15,8 +15,8 @@ importers:
         specifier: ^18.1.3
         version: 18.1.3
       '@koa/router':
-        specifier: ^13.1.0
-        version: 13.1.0
+        specifier: ^15.7.2
+        version: 15.7.2(koa@2.16.4)
       '@types/passport-local':
         specifier: ^1.0.38
         version: 1.0.38
@@ -151,8 +151,8 @@ importers:
         specifier: ^6.4.5
         version: 6.4.5
       '@types/koa__router':
-        specifier: ^12.0.4
-        version: 12.0.5
+        specifier: ^15.0.0
+        version: 15.0.0(koa@2.16.4)
       '@types/node':
         specifier: ^24.10.12
         version: 24.19.5
@@ -835,10 +835,11 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@koa/router@13.1.0':
-    resolution: {integrity: sha512-mNVu1nvkpSd8Q8gMebGbCkDWJ51ODetrFvLKYusej+V0ByD4btqHYnPIzTBLXnQMVUlm/oxVwqmWBY3zQfZilw==}
+  '@koa/router@15.7.2':
+    resolution: {integrity: sha512-YN+6mf/K1IWf9x9xCLU1WDSisg76l0SWiRK9GFUuwTbPlgQv5ZyGAwCsPJmqB4ktekFgF1jmGwKObeplUpHs3Q==}
     engines: {node: '>= 18'}
-    deprecated: Please upgrade to v13.1.1+ per <https://github.com/koajs/router/pull/181>
+    peerDependencies:
+      koa: ^2.0.0 || ^3.0.0
 
   '@mirzazeyrek/node-resemble-js@1.2.1':
     resolution: {integrity: sha512-+z1c7HpC5ysdSVVyUVz67hctVLl337VlRJP/MBwpvXHkKJdlnSUVrBhlRzxgal7xpm1uDE2JeUhWbQh6wPRC4w==}
@@ -1382,8 +1383,9 @@ packages:
   '@types/koa@2.15.4':
     resolution: {integrity: sha512-WnEXJo9r+x6QBfF2L9moNyYosTgcc6+aA2J1ErVQenlca4aUO7rCsolpzWXdXQD3zLm04K2f8xM4NxQ++rLv7A==}
 
-  '@types/koa__router@12.0.5':
-    resolution: {integrity: sha512-1HeLxuDn4n5it1yZYCSyOYXo++73zT0ffoviXnPxbwbxLbvDFEvWD9ZzpRiIpK4oKR0pi+K+Mk/ZjyROjW3HSw==}
+  '@types/koa__router@15.0.0':
+    resolution: {integrity: sha512-B7HZ7M32qSQg1Z7VD2G4w1gZvAsd/kuifW0WYbidFqrYzw9RasY/BO64EQYnaZl3KNU9PK2DyeVuSZHY6gqKVQ==}
+    deprecated: This is a stub types definition. @koa/router provides its own type definitions, so you do not need this installed.
 
   '@types/mdast@3.0.15':
     resolution: {integrity: sha512-LnwD+mUEfxWMa1QpDraczIn6k0Ee3SMicuYSSzS6ZYl2gKS09EClnJYGd8Du6rfc5r/GZEk5o1mRb8TaTj03sQ==}
@@ -4953,8 +4955,8 @@ packages:
   path-to-regexp@0.1.13:
     resolution: {integrity: sha512-A/AGNMFN3c8bOlvV9RreMdrv7jsmF9XIfDeCd87+I8RNg6s78BhJxMu69NEMHBSJFxKidViTEdruRwEk/WIKqA==}
 
-  path-to-regexp@6.3.0:
-    resolution: {integrity: sha512-Yhpw4T9C6hPpgPeA28us07OJeqZ5EzQTkbfwuhsUg0c237RomFoETJgmp2sa3F/41gfLE6G5cqcYwznmeEeOlQ==}
+  path-to-regexp@8.4.2:
+    resolution: {integrity: sha512-qRcuIdP69NPm4qbACK+aDogI5CBDMi1jKe0ry5rSQJz8JVLsC7jV8XpiJjGRLLol3N+R5ihGYcrPLTno6pAdBA==}
 
   path-type@4.0.0:
     resolution: {integrity: sha512-gDKb8aZMDeD/tZWs9P6+q0J9Mwkdl6xMV8TjnGP3qJVJ06bdMgkbBlLU8IdfOsIsFz2BW1rNVT3XuNEl8zPAvw==}
@@ -7003,11 +7005,15 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@koa/router@13.1.0':
+  '@koa/router@15.7.2(koa@2.16.4)':
     dependencies:
-      http-errors: 2.0.0
+      debug: 4.4.3
+      http-errors: 2.0.1
+      koa: 2.16.4
       koa-compose: 4.1.0
-      path-to-regexp: 6.3.0
+      path-to-regexp: 8.4.2
+    transitivePeerDependencies:
+      - supports-color
 
   '@mirzazeyrek/node-resemble-js@1.2.1':
     dependencies:
@@ -7501,9 +7507,12 @@ snapshots:
       '@types/koa-compose': 3.2.9
       '@types/node': 24.19.5
 
-  '@types/koa__router@12.0.5':
+  '@types/koa__router@15.0.0(koa@2.16.4)':
     dependencies:
-      '@types/koa': 2.15.4
+      '@koa/router': 15.7.2(koa@2.16.4)
+    transitivePeerDependencies:
+      - koa
+      - supports-color
 
   '@types/mdast@3.0.15':
     dependencies:
@@ -11972,7 +11981,7 @@ snapshots:
 
   path-to-regexp@0.1.13: {}
 
-  path-to-regexp@6.3.0: {}
+  path-to-regexp@8.4.2: {}
 
   path-type@4.0.0: {}
 
