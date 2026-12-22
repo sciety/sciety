@@ -3,4 +3,5 @@ import { PageRenderingContext } from '../read-side/html-pages/shared-components/
 
 export const constructPageRenderingContext = (context: ParameterizedContext): PageRenderingContext => ({
   userAgent: context.req.headers['user-agent'],
+  cspNonce: typeof context.state.cspNonce === 'string' ? context.state.cspNonce : '',
 });
