@@ -47,7 +47,7 @@ export const head = (
   <meta name="msapplication-config" content="/static/images/favicons/generated/browserconfig.xml">
   <meta name="theme-color" content="#ffffff">
 
-  ${googleTagManager(userId)}
+  ${googleTagManager(userId, dynamicHeadViewModel.pageRenderingContext.cspNonce)}
   ${fathom()}
 `,
   renderHeadTag(dynamicHeadViewModel.pageRenderingContext),

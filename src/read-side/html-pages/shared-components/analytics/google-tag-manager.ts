@@ -1,3 +1,4 @@
+import { htmlEscape } from 'escape-goat';
 import * as O from 'fp-ts/Option';
 import { constant, pipe } from 'fp-ts/function';
 import { HtmlFragment, toHtmlFragment } from '../../../../types/html-fragment';
@@ -30,8 +31,8 @@ const renderPageLoadedByLoggedInUserEvent = O.match(
   `,
 );
 
-const renderTagManagerScript = (userId: O.Option<UserId>) => (tagManagerId: string) => `
-  <script data-cookieconsent="ignore">
+const renderTagManagerScript = (userId: O.Option<UserId>, cspNonce: string) => (tagManagerId: string) => `
+  <script data-cookieconsent="ignore" nonce="${htmlEscape(cspNonce)}">
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
 
@@ -56,12 +57,12 @@ const renderTagManagerScript = (userId: O.Option<UserId>) => (tagManagerId: stri
   </script>
 `;
 
-export const googleTagManager = (userId: O.Option<UserId>): HtmlFragment => pipe(
+export const googleTagManager = (userId: O.Option<UserId>, cspNonce: string): HtmlFragment => pipe(
   process.env.GOOGLE_TAG_MANAGER_ID,
   O.fromNullable,
   O.match(
     constant(''),
-    renderTagManagerScript(userId),
+    renderTagManagerScript(userId, cspNonce),
   ),
   toHtmlFragment,
 );
