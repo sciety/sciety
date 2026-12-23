@@ -1,9 +1,14 @@
+import { htmlEscape } from 'escape-goat';
 import * as TE from 'fp-ts/TaskEither';
 import { toHtmlFragment } from '../../../types/html-fragment';
 import { ConstructPage } from '../construct-page';
 import { toHtmlPage } from '../html-page';
 
-export const legalPage: ConstructPage = () => TE.right(toHtmlPage({
+const getCspNonce = (params: Record<string, unknown>): string => (
+  typeof params.cspNonce === 'string' ? params.cspNonce : ''
+);
+
+export const legalPage: ConstructPage = (params) => TE.right(toHtmlPage({
   title: 'Legal information',
   content: toHtmlFragment(`
     <header class="page-header">
@@ -118,7 +123,7 @@ export const legalPage: ConstructPage = () => TE.right(toHtmlPage({
         <noscript>
           <p>You do not have Javascript enabled, so we do not use tracking cookies.</p>
         </noscript>
-        <script id="CookieDeclaration" src="https://consent.cookiebot.com/56f22051-f915-4cf1-9552-7d8f64d81152/cd.js" type="text/javascript" async></script>
+        <script id="CookieDeclaration" src="https://consent.cookiebot.com/56f22051-f915-4cf1-9552-7d8f64d81152/cd.js" type="text/javascript" async nonce="${htmlEscape(getCspNonce(params))}"></script>
       </div>
       
       <h2>Company information</h2>
