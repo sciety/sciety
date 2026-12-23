@@ -156,7 +156,6 @@ export const createRouter = (dependencies: Dependencies, config: Config): Router
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   const staticPages = [
-    { endpoint: '/legal', handler: legalPage },
     { endpoint: '/style-guide', handler: indexPage },
     { endpoint: '/style-guide/reference', handler: referencePage },
     { endpoint: '/style-guide/shared-components', handler: sharedComponentsPage },
@@ -186,6 +185,10 @@ export const createRouter = (dependencies: Dependencies, config: Config): Router
     {
       endpoint: '/about',
       handler: pageHandler(dependencies, () => aboutPage({})),
+    },
+    {
+      endpoint: '/legal',
+      handler: pageHandler(dependencies, legalPage),
     },
     {
       endpoint: paperActivityPagePathSpecification,

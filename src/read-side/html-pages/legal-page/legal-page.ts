@@ -1,7 +1,9 @@
+import * as TE from 'fp-ts/TaskEither';
 import { toHtmlFragment } from '../../../types/html-fragment';
-import { HtmlPage, toHtmlPage } from '../html-page';
+import { ConstructPage } from '../construct-page';
+import { toHtmlPage } from '../html-page';
 
-export const legalPage: HtmlPage = toHtmlPage({
+export const legalPage: ConstructPage = () => TE.right(toHtmlPage({
   title: 'Legal information',
   content: toHtmlFragment(`
     <header class="page-header">
@@ -138,4 +140,4 @@ export const legalPage: HtmlPage = toHtmlPage({
       </address>
     </div>
   `),
-});
+}));
