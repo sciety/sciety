@@ -24,7 +24,7 @@
     "io-ts-types": "^0.5.19",
     "koa": "^2.16.4",
     "koa-bodyparser": "^4.4.1",
-    "koa-compose": "^4.1.0",
+    "koa-compose": "^4.3.1",
     "koa-passport": "^6.0.0",
     "koa-send": "^5.0.1",
     "koa-session": "^6.4.0",
