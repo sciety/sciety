@@ -66,8 +66,8 @@ importers:
         specifier: ^4.4.1
         version: 4.4.1
       koa-compose:
-        specifier: ^4.1.0
-        version: 4.1.0
+        specifier: ^4.3.1
+        version: 4.3.1
       koa-passport:
         specifier: ^6.0.0
         version: 6.0.0
@@ -4194,8 +4194,8 @@ packages:
     resolution: {integrity: sha512-kBH3IYPMb+iAXnrxIhXnW+gXV8OTzCu8VPDqvcDHW9SQrbkHmqPQtiZwrltNmSq6/lpipHnT7k7PsjlVD7kK0w==}
     engines: {node: '>=8.0.0'}
 
-  koa-compose@4.1.0:
-    resolution: {integrity: sha512-8ODW8TrDuMYvXRwra/Kh7/rJo9BtOfPc6qO8eAfC80CnCvSjSl0bkRM24X6/XBBEyj0v1nRUQ1LyOy3dbqOWXw==}
+  koa-compose@4.3.1:
+    resolution: {integrity: sha512-g8JWvyv553ojm9N7I3v45M6FT+6iLEARFysh6e3CWXkhrqCcj3qmrdN37OhpGJ0sXtQ27y+ayDOdv1FQsq20UQ==}
 
   koa-convert@2.0.0:
     resolution: {integrity: sha512-asOvN6bFlSnxewce2e/DK3p4tltyfC4VM7ZwuTuepI7dEQVcvpyFuBcEARu1+Hxg8DIwytce2n7jrZtRlPrARA==}
@@ -7006,7 +7006,7 @@ snapshots:
   '@koa/router@13.1.0':
     dependencies:
       http-errors: 2.0.0
-      koa-compose: 4.1.0
+      koa-compose: 4.3.1
       path-to-regexp: 6.3.0
 
   '@mirzazeyrek/node-resemble-js@1.2.1':
@@ -11022,12 +11022,12 @@ snapshots:
       copy-to: 2.0.1
       type-is: 1.6.18
 
-  koa-compose@4.1.0: {}
+  koa-compose@4.3.1: {}
 
   koa-convert@2.0.0:
     dependencies:
       co: 4.6.0
-      koa-compose: 4.1.0
+      koa-compose: 4.3.1
 
   koa-passport@6.0.0:
     dependencies:
@@ -11067,7 +11067,7 @@ snapshots:
       http-assert: 1.5.0
       http-errors: 1.8.0
       is-generator-function: 1.0.10
-      koa-compose: 4.1.0
+      koa-compose: 4.3.1
       koa-convert: 2.0.0
       on-finished: 2.4.1
       only: 0.0.2
