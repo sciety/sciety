@@ -83,7 +83,7 @@
     "madge": "^8.0.0",
     "npm-run-all2": "^9.0.4",
     "purgecss": "^9.1.0",
-    "sass": "^1.101.3",
+    "sass": "^2.2.0",
     "sass-unused": "^0.5.0",
     "stylelint": "^16.26.1",
     "stylelint-config-sass-guidelines": "11.1",
